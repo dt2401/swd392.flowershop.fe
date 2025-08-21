@@ -1,0 +1,112 @@
+.user-account-dropdown {
+  position: relative;
+}
+
+/* Style for active state of account button */
+.home-page__account--active {
+  color: #ff6b9d;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-account-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  z-index: 100;
+  animation: dropdown-fade 0.2s ease-in-out;
+}
+
+.user-account-dropdown__user-info {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1f1f1;
+  margin-bottom: 8px;
+}
+
+.user-account-dropdown__greeting {
+  display: block;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.user-account-dropdown__email {
+  display: block;
+  font-size: 12px;
+  color: #666;
+}
+
+.user-account-dropdown__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.user-account-dropdown__item:hover {
+  background-color: #f9f9f9;
+  color: #ff6b9d;
+}
+
+.user-account-dropdown__icon {
+  margin-right: 10px;
+  font-size: 16px;
+  color: #666;
+}
+
+.user-account-dropdown__item:hover .user-account-dropdown__icon {
+  color: #ff6b9d;
+}
+
+/* Arrow pointing up to the account icon */
+.user-account-dropdown__menu::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  background: white;
+  transform: rotate(45deg);
+  box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+@keyframes dropdown-fade {
+  from { 
+    opacity: 0; 
+    transform: translateY(-10px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .user-account-dropdown__menu {
+    position: fixed;
+    top: 80px; /* Height of navbar */
+    right: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .user-account-dropdown__menu::before {
+    display: none;
+  }
+}

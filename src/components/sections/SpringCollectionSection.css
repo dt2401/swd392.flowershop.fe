@@ -1,0 +1,152 @@
+/* Spring Collection Section */
+.home-page__spring-collection {
+  padding: 80px 0;
+  background-color: #ffffff;
+}
+
+.home-page__spring-collection-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.home-page__spring-collection-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 40px;
+}
+
+.home-page__spring-collection-text {
+  flex: 1;
+  padding-left: 40px;
+}
+
+.home-page__spring-collection-title {
+  font-size: 4rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-family: 'Playfair Display', serif;
+}
+
+.home-page__spring-collection-btn {
+  background: none;
+  border: 2px solid #2c3e50;
+  color: #2c3e50;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.home-page__spring-collection-btn:hover {
+  background-color: #2c3e50;
+  color: white;
+}
+
+.home-page__spring-collection-image {
+  position: relative;
+  width: 50%;
+  height: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.home-page__spring-collection-slides {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.home-page__spring-collection-placeholder {
+  width: 33.333%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #2c3e50;
+  font-weight: 500;
+  text-align: center;
+  padding: 20px;
+  flex-shrink: 0;
+}
+
+.home-page__spring-collection-placeholder:nth-child(1) {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+.home-page__spring-collection-placeholder:nth-child(2) {
+  background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+}
+
+.home-page__spring-collection-placeholder:nth-child(3) {
+  background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+}
+
+.home-page__spring-collection-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+  width: auto;
+  height: auto;
+}
+
+.home-page__spring-collection-dot {
+  width: 12px !important;
+  height: 12px !important;
+  min-width: 12px;
+  max-width: 12px;
+  min-height: 12px;
+  max-height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  flex-shrink: 0;
+  flex-grow: 0;
+  padding: 0;
+  margin: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.home-page__spring-collection-dot:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .home-page__spring-collection-content {
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .home-page__spring-collection-text {
+    padding-left: 0;
+  }
+
+  .home-page__spring-collection-title {
+    font-size: 2.5rem;
+  }
+
+  .home-page__spring-collection-image {
+    width: 80%;
+  }
+}

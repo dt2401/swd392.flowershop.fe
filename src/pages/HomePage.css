@@ -1,0 +1,602 @@
+/* Home Page Styles - Shared Components */
+.home-page {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Shared Icons */
+.home-page__flower-icon {
+  font-size: 3rem;
+  color: #ff6b9d;
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+/* Shared Section Headers */
+.home-page__section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.home-page__section-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ff6b9d;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.home-page__section-title {
+  font-size: 3rem;
+  font-weight: 400;
+  color: #2c3e50;
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+}
+
+/* Navigation */
+.home-page__nav {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.home-page__nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.home-page__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.home-page__logo-icon {
+  font-size: 1.8rem;
+  color: #ff6b9d;
+}
+
+.home-page__logo-text {
+  font-family: 'Playfair Display', serif;
+}
+
+.home-page__nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.home-page__nav-link {
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+  text-transform: uppercase;
+}
+
+.home-page__nav-link:hover {
+  color: #ff6b9d;
+}
+
+.home-page__nav-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.home-page__search,
+.home-page__account,
+.home-page__cart {
+  background: none;
+  border: none;
+  color: #2c3e50;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.home-page__search:hover,
+.home-page__account:hover,
+.home-page__cart:hover {
+  background-color: #f8f9fa;
+  color: #ff6b9d;
+}
+
+/* Promotional Banner */
+.home-page__promo-banner {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+}
+
+.home-page__promo-banner a {
+  color: #ff6b9d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Featured Flowers Section */
+.home-page__featured-flowers {
+  padding: 80px 0;
+  background-color: #ffffff;
+}
+
+/* Features Section */
+.home-page__features {
+  padding: 80px 0;
+  background-color: #2c3e50;
+  color: white;
+}
+
+.home-page__features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+}
+
+.home-page__feature {
+  text-align: center;
+}
+
+.home-page__feature-icon {
+  font-size: 3rem;
+  color: #ff6b9d;
+  margin-bottom: 20px;
+}
+
+.home-page__feature-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.home-page__feature-description {
+  color: #bdc3c7;
+  line-height: 1.6;
+}
+
+/* Newsletter Section */
+.home-page__newsletter {
+  padding: 80px 0;
+  background-color: #f8f9fa;
+}
+
+.home-page__newsletter-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.home-page__newsletter-image {
+  height: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.home-page__newsletter-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #a8e6cf, #7fcdcd);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #2c3e50;
+  font-weight: 500;
+  text-align: center;
+  padding: 30px;
+}
+
+.home-page__newsletter-content {
+  padding: 40px;
+}
+
+.home-page__newsletter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ff6b9d;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.home-page__newsletter-title {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  line-height: 1.2;
+  font-family: 'Playfair Display', serif;
+}
+
+.home-page__newsletter-form {
+  display: flex;
+  gap: 0;
+  margin-top: 30px;
+}
+
+.home-page__newsletter-input {
+  flex: 1;
+  padding: 15px 20px;
+  border: 2px solid #e0e0e0;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.home-page__newsletter-input:focus {
+  border-color: #ff6b9d;
+}
+
+.home-page__newsletter-input::placeholder {
+  color: #999;
+}
+
+.home-page__newsletter-btn {
+  border-radius: 0 8px 8px 0;
+}
+
+.home-page__newsletter-btn:hover {
+  transform: none;
+}
+
+/* Support Section */
+.home-page__support {
+  padding: 80px 0;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.home-page__support-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.home-page__support-title {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #2c3e50;
+  margin-bottom: 50px;
+  line-height: 1.3;
+  font-family: 'Playfair Display', serif;
+}
+
+.home-page__support-contact {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  align-items: center;
+}
+
+.home-page__support-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.home-page__support-icon {
+  font-size: 2.5rem;
+  color: #ff6b9d;
+}
+
+/* Footer */
+.home-page__footer {
+  background-color: #2c3e50;
+  color: white;
+  padding: 60px 0 30px;
+}
+
+.home-page__footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.home-page__footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 40px;
+}
+
+.home-page__footer-brand {
+  padding-right: 40px;
+}
+
+.home-page__footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.home-page__footer-logo-icon {
+  font-size: 1.8rem;
+  color: #ff6b9d;
+}
+
+.home-page__footer-logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+}
+
+.home-page__footer-established {
+  font-size: 0.8rem;
+  color: #bdc3c7;
+  margin-left: 10px;
+}
+
+.home-page__footer-tagline {
+  color: #bdc3c7;
+  margin-bottom: 20px;
+}
+
+.home-page__footer-social {
+  display: flex;
+  gap: 15px;
+}
+
+.home-page__footer-social-link {
+  color: #bdc3c7;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.home-page__footer-social-link:hover {
+  color: #ff6b9d;
+}
+
+.home-page__footer-column-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.home-page__footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.home-page__footer-links li {
+  margin-bottom: 10px;
+}
+
+.home-page__footer-link {
+  color: #bdc3c7;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.home-page__footer-link:hover {
+  color: #ff6b9d;
+}
+
+.home-page__footer-bottom {
+  border-top: 1px solid #34495e;
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.home-page__footer-copyright {
+  color: #bdc3c7;
+  font-size: 0.9rem;
+}
+
+.home-page__footer-brand-name {
+  color: #ff6b9d;
+  font-weight: 600;
+}
+
+.home-page__footer-payments {
+  display: flex;
+  gap: 15px;
+}
+
+.home-page__payment-icon {
+  font-size: 1.5rem;
+  color: #bdc3c7;
+}
+
+/* Login Modal */
+.home-page__login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-page__login-modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.home-page__login-modal-content {
+  position: relative;
+  z-index: 1001;
+  width: 1000px;
+  height: 600px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: modal-fade-in 0.3s ease;
+}
+
+.home-page__login-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1002;
+  color: #333;
+  padding: 0;
+  line-height: 1;
+}
+
+.home-page__login-modal-close:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Modified login page container to work in modal */
+.home-page__login-modal .login-page {
+  min-height: auto;
+  height: 100%;
+  padding: 0;
+  background: none;
+  overflow: hidden;
+}
+
+.home-page__login-modal .login-container {
+  height: 100%;
+  max-height: none;
+  overflow: hidden;
+}
+
+/* Fix notification message layout issues */
+.home-page__login-modal .login-message {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0 auto;
+  width: 80%;
+  max-width: 320px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.home-page__login-modal .login-form-wrapper {
+  position: relative;
+  padding-top: 20px; /* Add space at top for potential messages */
+}
+
+/* Adjust login form in modal to avoid layout shift */
+.home-page__login-modal .login-title {
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .home-page__features-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .home-page__newsletter-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .home-page__footer-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .home-page__footer-brand {
+    grid-column: 1 / -1;
+    padding-right: 0;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-page__nav-container {
+    padding: 0 15px;
+  }
+
+  .home-page__nav-links {
+    display: none;
+  }
+
+  .home-page__section-title {
+    font-size: 2rem;
+  }
+
+  .home-page__newsletter-form {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .home-page__newsletter-input {
+    border-radius: 8px;
+    border-right: 2px solid #e0e0e0;
+  }
+
+  .home-page__newsletter-btn {
+    border-radius: 8px;
+  }
+
+  .home-page__support-contact {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .home-page__footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .home-page__footer-bottom {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

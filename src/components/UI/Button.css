@@ -1,0 +1,72 @@
+/* Button Component Styles */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Variants */
+.btn--primary {
+  background: linear-gradient(135deg, #ff6b9d, #ff8e9e);
+  color: white;
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, #ff5a8c, #ff7d8d);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+}
+
+.btn--secondary {
+  background: #f8f9fa;
+  color: #495057;
+  border: 1px solid #dee2e6;
+}
+
+.btn--secondary:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.btn--outline {
+  background: transparent;
+  color: #ff6b9d;
+  border: 2px solid #ff6b9d;
+}
+
+.btn--outline:hover {
+  background: #ff6b9d;
+  color: white;
+}
+
+/* Sizes */
+.btn--small {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn--medium {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+.btn--large {
+  padding: 16px 32px;
+  font-size: 18px;
+}
+
+/* States */
+.btn--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}

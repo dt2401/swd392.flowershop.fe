@@ -1,0 +1,105 @@
+/* Subscription Card Styles */
+.subscription-card {
+  border: 2px solid #e9ecef;
+  border-radius: 16px;
+  padding: 24px;
+  background: white;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.subscription-card:hover {
+  border-color: #ff6b9d;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.15);
+}
+
+.subscription-card--selected {
+  border-color: #ff6b9d;
+  background: linear-gradient(135deg, #fff5f8, #ffffff);
+}
+
+.subscription-card--selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #ff6b9d, #ff8e9e);
+}
+
+.subscription-card__header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.subscription-card__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 8px 0;
+}
+
+.subscription-card__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+}
+
+.subscription-card__amount {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ff6b9d;
+}
+
+.subscription-card__period {
+  font-size: 16px;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.subscription-card__content {
+  margin-bottom: 24px;
+}
+
+.subscription-card__description {
+  color: #6c757d;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.subscription-card__delivery {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #495057;
+}
+
+.subscription-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.subscription-card__feature {
+  padding: 8px 0;
+  color: #495057;
+  display: flex;
+  align-items: center;
+}
+
+.subscription-card__feature::before {
+  content: '✓';
+  color: #28a745;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.subscription-card__footer {
+  text-align: center;
+}

@@ -1,0 +1,146 @@
+.subscription-page {
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+/* Navigation - reuse styles from HomePage */
+.subscription-page__nav {
+  background-color: white;
+  border-bottom: 1px solid #f1f5f9;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.subscription-page__nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.subscription-page__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #2c3e50;
+}
+
+.subscription-page__logo-icon {
+  font-size: 2rem;
+}
+
+.subscription-page__nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.subscription-page__nav-link {
+  text-decoration: none;
+  color: #64748b;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.subscription-page__nav-link:hover {
+  color: #ff6b9d;
+}
+
+.subscription-page__nav-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.subscription-page__search,
+.subscription-page__account,
+.subscription-page__cart {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #64748b;
+  transition: color 0.3s ease;
+}
+
+.subscription-page__search:hover,
+.subscription-page__account:hover,
+.subscription-page__cart:hover {
+  color: #ff6b9d;
+}
+
+/* Hero Section */
+.subscription-page__hero {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%);
+}
+
+.subscription-page__hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.subscription-page__hero-title {
+  font-size: 4rem;
+  font-weight: 400;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+}
+
+.subscription-page__hero-title--accent {
+  color: #ff6b9d;
+  font-style: italic;
+}
+
+.subscription-page__hero-subtitle {
+  font-size: 1.2rem;
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Plans Section */
+.subscription-page__plans {
+  padding: 80px 0;
+}
+
+.subscription-page__plans-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.subscription-page__plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.subscription-page__continue {
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .subscription-page__hero-title {
+    font-size: 2.5rem;
+  }
+
+  .subscription-page__nav-links {
+    display: none;
+  }
+
+  .subscription-page__plans-grid {
+    grid-template-columns: 1fr;
+  }
+}
