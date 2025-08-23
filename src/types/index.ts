@@ -11,10 +11,11 @@ export interface SubscriptionPlan {
   id: string;
   name: string;
   price: number;
-  duration: 'weekly' | 'monthly' | 'quarterly';
-  flowersPerDelivery: number;
+  interval: string;
   description: string;
   features: string[];
+  flowersPerDelivery: number;
+  bouquetType: string;
 }
 
 export interface Subscription {

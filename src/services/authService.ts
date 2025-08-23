@@ -12,6 +12,11 @@ interface LoginResponse {
     id: string;
     email: string;
     name: string;
+    subscription: {
+      id: string;
+      plan: string;
+      status: string;
+    };
   };
   error?: string;
 }
@@ -38,6 +43,11 @@ export const authService = {
           id: 'user-123',
           email: credentials.email,
           name: credentials.email.split('@')[0], // Extract name from email
+          subscription: {
+            id: '',
+            plan: '',
+            status: ''
+          }
         };
         
         // Save to localStorage for persistence (demo only)

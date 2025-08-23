@@ -33,22 +33,16 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
           <div className="home-page__nav-links">
             <a href="/" className="home-page__nav-link">HOME</a>
-            <a href="/shop" className="home-page__nav-link">SHOP</a>
-            <a href="/create-bouquet" className="home-page__nav-link">CREATE BOUQUET</a>
+            <a href="/bouquet-store" className="home-page__nav-link">BOUQUET</a>
             <a href="/blog" className="home-page__nav-link">BLOG</a>
+            <a href="/about" className="home-page__nav-link">ABOUT</a>
             <a href="/contact" className="home-page__nav-link">CONTACT</a>
           </div>
           <div className="home-page__nav-actions">
-            <button className="home-page__search">
-              <SlMagnifier />
-            </button>
             <UserAccountDropdown 
               onLoginClick={onLoginClick} 
               onProfileClick={onProfileClick} 
             />
-            <button className="home-page__cart">
-              <SlHandbag />
-            </button>
           </div>
         </div>
       </nav>
@@ -88,7 +82,7 @@ export const Layout: React.FC<LayoutProps> = ({
             <div className="home-page__footer-column">
               <h3 className="home-page__footer-column-title">INFORMATION</h3>
               <ul className="home-page__footer-links">
-                <li><a href="#" className="home-page__footer-link">About Us</a></li>
+                <li><a href="/about" className="home-page__footer-link">About Us</a></li>
                 <li><a href="#" className="home-page__footer-link">Contact</a></li>
                 <li><a href="#" className="home-page__footer-link">Careers</a></li>
                 <li><a href="#" className="home-page__footer-link">Blog</a></li>

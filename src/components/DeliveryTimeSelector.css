@@ -1,0 +1,339 @@
+.delivery-time-selector {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Package Summary */
+.delivery-time-selector__package {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: linear-gradient(to right, #f8f8f8, #ffffff);
+  border-bottom: 1px solid #eee;
+}
+
+.delivery-time-selector__package-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #78716c;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.delivery-time-selector__package-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 4px 0;
+}
+
+.delivery-time-selector__package-info {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.delivery-time-selector__progress {
+  text-align: right;
+}
+
+.delivery-time-selector__progress-count {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+}
+
+.delivery-time-selector__progress-label {
+  font-size: 13px;
+  color: #777;
+}
+
+/* Week Navigation Tabs */
+.delivery-time-selector__tabs {
+  display: flex;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #eee;
+  padding: 0 15px;
+}
+
+.delivery-time-selector__tab {
+  flex: 1;
+  padding: 16px 8px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.delivery-time-selector__tab--active {
+  border-bottom-color: #78716c;
+  color: #333;
+  font-weight: 500;
+}
+
+.delivery-time-selector__tab--complete {
+  color: #4caf50;
+}
+
+.delivery-time-selector__tab:hover {
+  background-color: #f0f0f0;
+}
+
+.delivery-time-selector__tab-check {
+  font-size: 16px;
+}
+
+.delivery-time-selector__tab-progress {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* Week Content */
+.delivery-time-selector__week {
+  padding: 20px;
+}
+
+.delivery-time-selector__week-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.delivery-time-selector__week-title {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+
+.delivery-time-selector__week-icon {
+  margin-right: 8px;
+  color: #78716c;
+}
+
+.delivery-time-selector__week-counter {
+  padding: 6px 12px;
+  background-color: #f0f0f0;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* Selected Times */
+.delivery-time-selector__selected-times {
+  margin-bottom: 20px;
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.delivery-time-selector__selected-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin: 0 0 10px 0;
+}
+
+.delivery-time-selector__selected-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.delivery-time-selector__selected-item {
+  background-color: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #2e7d32;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.delivery-time-selector__remove-btn {
+  background: none;
+  border: none;
+  color: #2e7d32;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0 0 5px;
+}
+
+.delivery-time-selector__remove-btn:hover {
+  color: #1b5e20;
+}
+
+/* Time Selection Grid */
+.delivery-time-selector__time-grid {
+  margin-top: 20px;
+}
+
+.delivery-time-selector__time-title {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin: 0 0 15px 0;
+}
+
+.delivery-time-selector__time-icon {
+  margin-right: 6px;
+  font-size: 14px;
+  color: #78716c;
+}
+
+.delivery-time-selector__calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.delivery-time-selector__day-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.delivery-time-selector__day-header {
+  padding: 8px 10px;
+  background-color: #f0f0f0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  text-align: center;
+  border-radius: 6px 6px 0 0;
+}
+
+.delivery-time-selector__time-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.delivery-time-selector__time-slot {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  background-color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #555;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.delivery-time-selector__time-slot:hover:not(:disabled) {
+  background-color: #f8f9fa;
+  border-color: #ccc;
+}
+
+.delivery-time-selector__time-slot--selected {
+  background-color: #e8f5e9;
+  border-color: #c8e6c9;
+  color: #2e7d32;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.delivery-time-selector__time-slot:disabled {
+  cursor: not-allowed;
+}
+
+/* Action Buttons */
+.delivery-time-selector__actions {
+  padding: 20px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.delivery-time-selector__continue-btn {
+  padding: 12px 24px;
+  background-color: #78716c;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delivery-time-selector__continue-btn:hover:not(:disabled) {
+  background-color: #57534e;
+}
+
+.delivery-time-selector__continue-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.delivery-time-selector__btn-icon {
+  margin-left: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .delivery-time-selector__package {
+    grid-template-columns: auto 1fr;
+  }
+  
+  .delivery-time-selector__progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left;
+    margin-top: 10px;
+  }
+  
+  .delivery-time-selector__tabs {
+    overflow-x: auto;
+    padding: 0 10px;
+  }
+  
+  .delivery-time-selector__tab {
+    padding: 12px 5px;
+    font-size: 13px;
+    min-width: 70px;
+    flex: 0 0 auto;
+  }
+  
+  .delivery-time-selector__calendar {
+    grid-template-columns: repeat(2, 1fr);
+    max-height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .delivery-time-selector__calendar {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,46 @@
+.delivery-schedule-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.delivery-schedule-page__header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.delivery-schedule-page__title {
+  font-size: 32px;
+  color: #333;
+  margin: 0 0 15px 0;
+}
+
+.delivery-schedule-page__description {
+  font-size: 16px;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.delivery-schedule-page__loading {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.delivery-schedule-page__redirect-btn {
+  background-color: #78716c;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.delivery-schedule-page__redirect-btn:hover {
+  background-color: #57534e;
+}

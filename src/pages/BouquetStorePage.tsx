@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { SlArrowRight, SlOptions, SlRefresh, SlHeart, SlEye } from 'react-icons/sl';
-import './BouquetCreatorPage.css';
+import { useNavigate } from 'react-router-dom';
+import './BouquetStorePage.css';
 
 interface FlowerOption {
   id: string;
@@ -9,18 +10,22 @@ interface FlowerOption {
   originalPrice?: number;
   image: string;
   type: string[];
+  subscriptionType: 'free' | 'premium';
   inStock: boolean;
   featured?: boolean;
 }
 
-export const BouquetCreatorPage: React.FC = () => {
+export const BouquetStorePage: React.FC = () => {
+  const navigate = useNavigate();
+  
   // We'll calculate the max price dynamically from the data
   const [maxPrice, setMaxPrice] = useState<number>(100);
   
   const [filters, setFilters] = useState({
     flowerTypes: [] as string[],
     priceRange: { min: 0, max: 100 }, // Default value, will be updated
-    inStock: false
+    inStock: false,
+    subscriptionType: 'free' as 'free' | 'premium'
   });
   
   const [displayMode, setDisplayMode] = useState<'grid' | 'list'>('grid');
@@ -41,6 +46,7 @@ export const BouquetCreatorPage: React.FC = () => {
         originalPrice: 40.0,
         image: 'https://images.unsplash.com/photo-1561181286-d5b40900762f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Roses', 'Tulips'],
+        subscriptionType: 'free',
         inStock: true,
         featured: true
       },
@@ -50,6 +56,7 @@ export const BouquetCreatorPage: React.FC = () => {
         price: 30.0,
         image: 'https://images.unsplash.com/photo-1599733589089-30ed8acee55b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Lilies'],
+        subscriptionType: 'premium',
         inStock: true
       },
       {
@@ -59,6 +66,7 @@ export const BouquetCreatorPage: React.FC = () => {
         originalPrice: 30.0,
         image: 'https://images.unsplash.com/photo-1596438459194-f275f413d6ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Lilies', 'Roses'],
+        subscriptionType: 'premium',
         inStock: true
       },
       {
@@ -67,6 +75,7 @@ export const BouquetCreatorPage: React.FC = () => {
         price: 25.0,
         image: 'https://images.unsplash.com/photo-1595280102482-65d3cf5c1253?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Roses', 'Mixed'],
+        subscriptionType: 'free',
         inStock: true
       },
       {
@@ -75,6 +84,7 @@ export const BouquetCreatorPage: React.FC = () => {
         price: 21.0,
         image: 'https://images.unsplash.com/photo-1556807182-1a41132de9d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Roses'],
+        subscriptionType: 'premium',
         inStock: true
       },
       {
@@ -83,6 +93,7 @@ export const BouquetCreatorPage: React.FC = () => {
         price: 25.0,
         image: 'https://images.unsplash.com/photo-1587556930799-8dca6fad6d41?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Roses'],
+        subscriptionType: 'premium',
         inStock: true
       },
       {
@@ -91,6 +102,7 @@ export const BouquetCreatorPage: React.FC = () => {
         price: 45.0,
         image: 'https://images.unsplash.com/photo-1561181286-d5b40900762f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Mixed', 'Orchid'],
+        subscriptionType: 'free',
         inStock: true
       },
       {
@@ -99,6 +111,7 @@ export const BouquetCreatorPage: React.FC = () => {
         price: 55.0,
         image: 'https://images.unsplash.com/photo-1566201421919-b94ca3aeb298?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Orchid'],
+        subscriptionType: 'premium',
         inStock: false
       },
       {
@@ -108,6 +121,7 @@ export const BouquetCreatorPage: React.FC = () => {
         originalPrice: 42.0,
         image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Roses', 'Mixed'],
+        subscriptionType: 'free',
         inStock: true
       },
       {
@@ -116,6 +130,7 @@ export const BouquetCreatorPage: React.FC = () => {
         price: 28.0,
         image: 'https://images.unsplash.com/photo-1553787434-dd9eb4ea4d25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600&q=80',
         type: ['Tulips'],
+        subscriptionType: 'free',
         inStock: true
       }
     ];
@@ -152,34 +167,41 @@ export const BouquetCreatorPage: React.FC = () => {
       );
     }
     
+    if (filters.subscriptionType === 'premium') {
+      result = result.filter(flower => flower.subscriptionType === 'premium');
+    }
     // Filter by price range
-    result = result.filter(flower => 
-      flower.price >= filters.priceRange.min && 
-      flower.price <= filters.priceRange.max
-    );
+    // result = result.filter(flower => 
+    //   flower.price >= filters.priceRange.min && 
+    //   flower.price <= filters.priceRange.max
+    // );
     
     // Filter by stock
-    if (filters.inStock) {
-      result = result.filter(flower => flower.inStock);
-    }
+    // if (filters.inStock) {
+    //   result = result.filter(flower => flower.inStock);
+    // }
     
     // Apply sorting
     switch (sortOption) {
-      case 'price-low':
-        result.sort((a, b) => a.price - b.price);
+      // case 'price-low':
+      //   result.sort((a, b) => a.price - b.price);
+      //   break;
+      // case 'price-high':
+      //   result.sort((a, b) => b.price - a.price);
+      //   break;
+      // case 'name-az':
+      //   result.sort((a, b) => a.name.localeCompare(b.name));
+      //   break;
+      // case 'name-za':
+      //   result.sort((a, b) => b.name.localeCompare(a.name));
+      //   break;
+      // case 'featured':
+      case 'premium':
+        result = result.filter(flower => flower.subscriptionType === 'premium');
         break;
-      case 'price-high':
-        result.sort((a, b) => b.price - a.price);
-        break;
-      case 'name-az':
-        result.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case 'name-za':
-        result.sort((a, b) => b.name.localeCompare(a.name));
-        break;
-      case 'featured':
+      case 'free':
       default:
-        result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        result = result.filter(flower => flower.subscriptionType === 'free' || flower.subscriptionType === 'premium');
         break;
     }
     
@@ -208,6 +230,13 @@ export const BouquetCreatorPage: React.FC = () => {
     });
   };
 
+  const updateSubscriptionType = (type: 'free' | 'premium') => {
+    setFilters(prev => ({
+      ...prev,
+      subscriptionType: type
+    }));
+  };
+
   const updatePriceRange = (min: number, max: number) => {
     setFilters(prev => ({
       ...prev,
@@ -226,7 +255,8 @@ export const BouquetCreatorPage: React.FC = () => {
     setFilters({
       flowerTypes: [],
       priceRange: { min: 0, max: 100 },
-      inStock: false
+      inStock: false,
+      subscriptionType: 'free'
     });
   };
 
@@ -238,70 +268,101 @@ export const BouquetCreatorPage: React.FC = () => {
     );
   };
 
-  console.log('BouquetCreatorPage component rendering');
+  const handleQuickView = (flower: FlowerOption) => {
+    navigate(`/detail/${flower.id}`, { 
+      state: { selectedFlower: flower }
+    });
+  };
+  
+  console.log('BouquetStorePage component rendering');
   
   return (
-    <div className="bouquet-creator">
-      <div className="bouquet-creator__header">
-        <div className="bouquet-creator__breadcrumbs">
+    <div className="bouquet-store">
+      <div className="bouquet-store__header">
+        <div className="bouquet-store__breadcrumbs">
           <a href="/">Home</a>
-          <SlArrowRight className="bouquet-creator__breadcrumb-icon" />
+          <SlArrowRight className="bouquet-store__breadcrumb-icon" />
           <span>Create Your Bouquet</span>
         </div>
-        <h1 className="bouquet-creator__title">Create Your Bouquet</h1>
+        <h1 className="bouquet-store__title">Create Your Bouquet</h1>
       </div>
       
-      <div className="bouquet-creator__container">
-        <aside className="bouquet-creator__filters">
-          <div className="bouquet-creator__filters-header">
-            <h2 className="bouquet-creator__filters-title">
-              <SlOptions className="bouquet-creator__filters-icon" />
+      <div className="bouquet-store__container">
+        <aside className="bouquet-store__filters">
+          <div className="bouquet-store__filters-header">
+            <h2 className="bouquet-store__filters-title">
+              <SlOptions className="bouquet-store__filters-icon" />
               Filters
             </h2>
             <button 
-              className="bouquet-creator__reset-btn"
+              className="bouquet-store__reset-btn"
               onClick={resetFilters}
             >
-              <SlRefresh className="bouquet-creator__reset-icon" />
+              <SlRefresh className="bouquet-store__reset-icon" />
               Reset
             </button>
           </div>
           
+          {/* Subscription Type Filter */}
+          <div className="bouquet-store__filter-section">
+            <h3 className="bouquet-store__filter-title">Subscription Type</h3>
+            <label className="bouquet-store__checkbox">
+              <input
+                type="radio" 
+                name="subscriptionType"
+                value="free"
+                checked={filters.subscriptionType === 'free'}
+                onChange={() => updateSubscriptionType('free')}
+              />
+              <span className="bouquet-store__checkbox-label">All Items</span>
+            </label>
+            <label className="bouquet-store__checkbox">
+              <input
+                type="radio" 
+                name="subscriptionType"
+                value="premium"
+                checked={filters.subscriptionType === 'premium'}
+                onChange={() => updateSubscriptionType('premium')}
+              />
+              <span className="bouquet-store__checkbox-label">Premium Only</span>
+            </label>
+          </div>
+
           {/* Availability Filter */}
-          <div className="bouquet-creator__filter-section">
-            <h3 className="bouquet-creator__filter-title">Availability</h3>
-            <label className="bouquet-creator__checkbox">
+          <div className="bouquet-store__filter-section">
+            <h3 className="bouquet-store__filter-title">Availability</h3>
+            <label className="bouquet-store__checkbox">
               <input 
                 type="checkbox" 
                 checked={filters.inStock}
                 onChange={toggleInStock}
               />
-              <span className="bouquet-creator__checkbox-label">In stock ({flowers.filter(f => f.inStock).length})</span>
+              <span className="bouquet-store__checkbox-label">In stock ({flowers.filter(f => f.inStock).length})</span>
             </label>
-            <label className="bouquet-creator__checkbox">
+            <label className="bouquet-store__checkbox">
               <input 
                 type="checkbox" 
                 disabled
                 checked={!filters.inStock}
               />
-              <span className="bouquet-creator__checkbox-label">Out of stock ({flowers.filter(f => !f.inStock).length})</span>
+              <span className="bouquet-store__checkbox-label">Out of stock ({flowers.filter(f => !f.inStock).length})</span>
             </label>
           </div>
           
           {/* Price Filter - Updated */}
-          <div className="bouquet-creator__filter-section">
-            <h3 className="bouquet-creator__filter-title">Price</h3>
-            <div className="bouquet-creator__price-slider">
+          {/* <div className="bouquet-store__filter-section">
+            <h3 className="bouquet-store__filter-title">Price</h3>
+            <div className="bouquet-store__price-slider">
               <input 
                 type="range"
                 min="0"
                 max={maxPrice}
                 value={filters.priceRange.max}
                 onChange={(e) => updatePriceRange(filters.priceRange.min, parseInt(e.target.value))}
-                className="bouquet-creator__range"
+                className="bouquet-store__range"
               />
-              <div className="bouquet-creator__price-inputs">
-                <div className="bouquet-creator__price-input">
+              <div className="bouquet-store__price-inputs">
+                <div className="bouquet-store__price-input">
                   <span>$</span>
                   <input
                     type="number"
@@ -311,8 +372,8 @@ export const BouquetCreatorPage: React.FC = () => {
                     onChange={(e) => updatePriceRange(parseInt(e.target.value) || 0, filters.priceRange.max)}
                   />
                 </div>
-                <span className="bouquet-creator__price-separator">to</span>
-                <div className="bouquet-creator__price-input">
+                <span className="bouquet-store__price-separator">to</span>
+                <div className="bouquet-store__price-input">
                   <span>$</span>
                   <input
                     type="number"
@@ -324,19 +385,19 @@ export const BouquetCreatorPage: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
           
           {/* Flower Type Filter */}
-          <div className="bouquet-creator__filter-section">
-            <h3 className="bouquet-creator__filter-title">Flower Type</h3>
+          <div className="bouquet-store__filter-section">
+            <h3 className="bouquet-store__filter-title">Flower Type</h3>
             {allFlowerTypes.map(type => (
-              <label key={type} className="bouquet-creator__checkbox">
+              <label key={type} className="bouquet-store__checkbox">
                 <input 
                   type="checkbox" 
                   checked={filters.flowerTypes.includes(type)}
                   onChange={() => toggleFlowerType(type)}
                 />
-                <span className="bouquet-creator__checkbox-label">
+                <span className="bouquet-store__checkbox-label">
                   {type} ({flowers.filter(f => f.type.includes(type)).length})
                 </span>
               </label>
@@ -344,99 +405,105 @@ export const BouquetCreatorPage: React.FC = () => {
           </div>
         </aside>
         
-        <main className="bouquet-creator__products">
-          <div className="bouquet-creator__products-header">
-            <div className="bouquet-creator__product-count">
+        <main className="bouquet-store__products">
+          <div className="bouquet-store__products-header">
+            <div className="bouquet-store__product-count">
               {filteredFlowers.length} products
             </div>
-            <div className="bouquet-creator__sort">
+            <div className="bouquet-store__sort">
               <label htmlFor="sort">Sort by:</label>
               <select 
                 id="sort"
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
-                className="bouquet-creator__sort-select"
+                className="bouquet-store__sort-select"
               >
-                <option value="featured">Featured</option>
+                {/* <option value="featured">Featured</option>
                 <option value="price-low">Price: Low to High</option>
                 <option value="price-high">Price: High to Low</option>
                 <option value="name-az">Name: A-Z</option>
-                <option value="name-za">Name: Z-A</option>
+                <option value="name-za">Name: Z-A</option> */}
+                <option value="free">Free</option>
+                <option value="premium">Premium</option>
               </select>
-            </div>
-            <div className="bouquet-creator__view-options">
+            </div>  
+            <div className="bouquet-store__view-options">
               <button 
-                className={`bouquet-creator__view-btn ${displayMode === 'grid' ? 'bouquet-creator__view-btn--active' : ''}`}
+                className={`bouquet-store__view-btn ${displayMode === 'grid' ? 'bouquet-store__view-btn--active' : ''}`}
                 onClick={() => setDisplayMode('grid')}
+                title="Grid View"
               >
-                <svg viewBox="0 0 20 20" className="bouquet-creator__view-icon">
-                  <rect x="1" y="1" width="7" height="7" />
-                  <rect x="12" y="1" width="7" height="7" />
-                  <rect x="1" y="12" width="7" height="7" />
-                  <rect x="12" y="12" width="7" height="7" />
+                <svg viewBox="0 0 24 24" className="bouquet-store__view-icon" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
                 </svg>
               </button>
               <button
-                className={`bouquet-creator__view-btn ${displayMode === 'list' ? 'bouquet-creator__view-btn--active' : ''}`}
+                className={`bouquet-store__view-btn ${displayMode === 'list' ? 'bouquet-store__view-btn--active' : ''}`}
                 onClick={() => setDisplayMode('list')}
+                title="List View"
               >
-                <svg viewBox="0 0 20 20" className="bouquet-creator__view-icon">
-                  <rect x="1" y="1" width="18" height="4" />
-                  <rect x="1" y="8" width="18" height="4" />
-                  <rect x="1" y="15" width="18" height="4" />
+                <svg viewBox="0 0 24 24" className="bouquet-store__view-icon" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="4" width="18" height="4" rx="1" />
+                  <rect x="3" y="10" width="18" height="4" rx="1" />
+                  <rect x="3" y="16" width="18" height="4" rx="1" />
                 </svg>
               </button>
             </div>
           </div>
           
-          <div className={`bouquet-creator__product-grid ${displayMode === 'list' ? 'bouquet-creator__product-grid--list' : ''}`}>
+          <div className={`bouquet-store__product-grid ${displayMode === 'list' ? 'bouquet-store__product-grid--list' : ''}`}>
             {filteredFlowers.length > 0 ? (
               filteredFlowers.map(flower => (
-                <div key={flower.id} className="bouquet-creator__product-card">
-                  <div className="bouquet-creator__product-image">
+                <div 
+                  key={flower.id} 
+                  className={`bouquet-store__product-card ${!flower.inStock ? 'out-of-stock' : ''}`}
+                >
+                  <div className="bouquet-store__product-image">
                     {!flower.inStock && (
-                      <div className="bouquet-creator__sold-out">SOLD OUT</div>
+                      <div className="bouquet-store__sold-out">SOLD OUT</div>
                     )}
                     {flower.originalPrice && (
-                      <div className="bouquet-creator__sale-tag">SALE</div>
+                      <div className="bouquet-store__sale-tag">SALE</div>
                     )}
                     <img src={flower.image} alt={flower.name} />
                     
-                    <button className="bouquet-creator__quick-view" disabled={!flower.inStock}>
-                      <SlEye style={{ marginRight: '6px' }} /> Quick View
-                    </button>
+                    {/* Only show quick view button for in-stock items */}
+                    {flower.inStock && (
+                      <button 
+                        className="bouquet-store__quick-view"
+                        onClick={() => handleQuickView(flower)}
+                        aria-label="Quick view"
+                      >
+                        <SlEye style={{ marginRight: '6px' }} /> Detail
+                      </button>
+                    )}
                     
-                    <button 
-                      className={`bouquet-creator__favorite-btn ${favorites.includes(flower.id) ? 'active' : ''}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        toggleFavorite(flower.id);
-                      }}
-                    >
-                      <SlHeart className="bouquet-creator__favorite-icon" />
-                    </button>
+                    {/* ...other elements... */}
                   </div>
                   
-                  <div className="bouquet-creator__product-info">
+                  <div className="bouquet-store__product-info">
                     <div>
-                      <h3 className="bouquet-creator__product-name">{flower.name}</h3>
-                      <div className="bouquet-creator__product-price">
+                      <h3 className="bouquet-store__product-name">{flower.name}</h3>
+                      <div className="bouquet-store__product-price">
                         {flower.originalPrice && (
-                          <span className="bouquet-creator__original-price">${flower.originalPrice.toFixed(2)}</span>
+                          <span className="bouquet-store__original-price">${flower.originalPrice.toFixed(2)}</span>
                         )}
-                        <span className="bouquet-creator__current-price">${flower.price.toFixed(2)}</span>
+                        <span className="bouquet-store__current-price">${flower.price.toFixed(2)}</span>
                       </div>
                     </div>
                     
-                    <div className="bouquet-creator__product-actions">
-                      <button 
-                        className="bouquet-creator__customize-btn"
+                    <div className="bouquet-store__product-actions">
+                      {/* <button 
+                        className="bouquet-store__customize-btn"
                         disabled={!flower.inStock}
                       >
                         Customize
-                      </button>
+                      </button> */}
                       <button 
-                        className="bouquet-creator__add-to-cart-btn"
+                        className="bouquet-store__add-to-cart-btn"
                         disabled={!flower.inStock}
                       >
                         Add to Cart
@@ -446,10 +513,10 @@ export const BouquetCreatorPage: React.FC = () => {
                 </div>
               ))
             ) : (
-              <div className="bouquet-creator__no-results">
+              <div className="bouquet-store__no-results">
                 <p>No products match your selected filters.</p>
                 <button 
-                  className="bouquet-creator__reset-filters-btn"
+                  className="bouquet-store__reset-filters-btn"
                   onClick={resetFilters}
                 >
                   Reset Filters

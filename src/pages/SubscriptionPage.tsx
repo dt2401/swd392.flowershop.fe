@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import type { SubscriptionPlan } from '../types';
 import { SubscriptionCard } from '../components/SubscriptionCard';
 import { Button } from '../components/UI/Button';
@@ -7,49 +8,48 @@ import './SubscriptionPage.css';
 
 const subscriptionPlans: SubscriptionPlan[] = [
   {
-    id: 'weekly-basic',
-    name: 'Fresh Weekly',
-    price: 29.99,
-    duration: 'weekly',
-    flowersPerDelivery: 5,
-    description: 'Perfect for keeping your home fresh with weekly flower deliveries',
+    id: 'basic',
+    name: 'Basic Package',
+    price: 49.99,
+    interval: 'monthly',
+    description: 'Perfect for flower enthusiasts',
     features: [
-      'Fresh seasonal flowers',
+      '1 delivery per week',
+      'Seasonal flowers',
+      'Free delivery'
+    ],
+    flowersPerDelivery: 4, // This will be passed to DeliveryTimeSelector
+    bouquetType: 'Seasonal Mix'
+  },
+  {
+    id: 'plus',
+    name: 'Plus Package',
+    price: 79.99,
+    interval: 'monthly',
+    description: 'Our most popular package',
+    features: [
+      '2 deliveries per week',
+      'Premium seasonal flowers',
       'Free delivery',
-      'Flexible scheduling',
-      'Cancel anytime'
-    ]
+      'Flower care guide'
+    ],
+    flowersPerDelivery: 8, // This will be passed to DeliveryTimeSelector
+    bouquetType: 'Premium Mix'
   },
   {
-    id: 'monthly-premium',
-    name: 'Monthly Bouquet',
-    price: 89.99,
-    duration: 'monthly',
-    flowersPerDelivery: 15,
-    description: 'Premium monthly arrangements for special occasions',
+    id: 'premium',
+    name: 'Premium Package',
+    price: 129.99,
+    interval: 'monthly',
+    description: 'The ultimate flower experience',
     features: [
-      'Premium flower selection',
-      'Designer arrangements',
-      'Personalized notes',
-      'Priority delivery',
-      'Cancel anytime'
-    ]
-  },
-  {
-    id: 'quarterly-luxury',
-    name: 'Seasonal Luxury',
-    price: 199.99,
-    duration: 'quarterly',
-    flowersPerDelivery: 25,
-    description: 'Luxury seasonal collections delivered quarterly',
-    features: [
-      'Rare & exotic flowers',
-      'Professional arrangements',
-      'Ceramic vases included',
-      'White-glove delivery',
-      'Personal florist consultation',
-      'Cancel anytime'
-    ]
+      '3 deliveries per week',
+      'Exotic flowers',
+      'Free priority delivery',
+      'Personal florist consultation'
+    ],
+    flowersPerDelivery: 12, // This will be passed to DeliveryTimeSelector
+    bouquetType: 'Exotic Selection'
   }
 ];
 
@@ -58,44 +58,24 @@ interface SubscriptionPageProps {
 }
 
 export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onPlanSelect }) => {
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlan | null>(null);
 
-  const handlePlanSelect = (planId: string) => {
-    setSelectedPlan(planId);
+  const handlePlanSelect = (plan: SubscriptionPlan) => {
+    setSelectedPlan(plan);
   };
 
-  const handleContinue = () => {
-    if (selectedPlan) {
-      onPlanSelect(selectedPlan);
+  const handlePlanSelectAndNavigate = (plan: SubscriptionPlan) => {
+    if (onPlanSelect) {
+      onPlanSelect(plan.id);
     }
+    navigate('/delivery-schedule', { state: { selectedPlan: plan } });
   };
 
   return (
     <div className="subscription-page">
-      {/* Navigation Header */}
-      <nav className="subscription-page__nav">
-        <div className="subscription-page__nav-container">
-          <div className="subscription-page__logo">
-            <span className="subscription-page__logo-icon">🌸</span>
-            <span className="subscription-page__logo-text">ROSAA</span>
-          </div>
-          <div className="subscription-page__nav-links">
-            <a href="#home" className="subscription-page__nav-link">HOME</a>
-            <a href="#shop" className="subscription-page__nav-link">SHOP</a>
-            <a href="#pages" className="subscription-page__nav-link">PAGES</a>
-            <a href="#blog" className="subscription-page__nav-link">BLOG</a>
-            <a href="#contact" className="subscription-page__nav-link">CONTACT</a>
-          </div>
-          <div className="subscription-page__nav-actions">
-            <button className="subscription-page__search">🔍</button>
-            <button className="subscription-page__account">👤</button>
-            <button className="subscription-page__cart">🛒</button>
-          </div>
-        </div>
-      </nav>
-
       {/* Hero Section */}
-      <section className="subscription-page__hero">
+      {/* <section className="subscription-page__hero">
         <div className="subscription-page__hero-container">
           <motion.div
             className="subscription-page__hero-content"
@@ -111,7 +91,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onPlanSelect
             </p>
           </motion.div>
         </div>
-      </section>
+      </section> */}
 
       {/* Subscription Plans */}
       <section className="subscription-page__plans">
@@ -132,7 +112,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onPlanSelect
                 <SubscriptionCard
                   plan={plan}
                   onSelect={handlePlanSelect}
-                  isSelected={selectedPlan === plan.id}
+                  isSelected={selectedPlan?.id === plan.id}
                 />
               </motion.div>
             ))}
@@ -145,8 +125,11 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({ onPlanSelect
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3 }}
             >
-              <Button onClick={handleContinue} size="large">
-                Continue to Payment →
+              <Button 
+                onClick={() => handlePlanSelectAndNavigate(selectedPlan)} 
+                size="large"
+              >
+                Continue to Delivery Schedule →
               </Button>
             </motion.div>
           )}
