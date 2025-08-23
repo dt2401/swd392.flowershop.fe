@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { SlUser, SlEnvolope, SlPhone, SlLocationPin, SlLock, SlSettings, SlBasket, SlHeart, SlNote, SlLogout } from 'react-icons/sl';
+import { SlUser, SlEnvolope, SlPhone, SlLocationPin, SlBasket, SlLogout } from 'react-icons/sl';
+import { motion, AnimatePresence } from 'framer-motion'; // Add this import
 import { authService } from '../services/authService';
 import './ProfilePage.css';
 
@@ -85,34 +86,6 @@ export const ProfilePage: React.FC = () => {
               <SlBasket className="profile-nav-icon" />
               <span>My Orders</span>
             </button>
-            <button 
-              className={`profile-nav-item ${activeSection === 'favorites' ? 'profile-nav-item--active' : ''}`}
-              onClick={() => setActiveSection('favorites')}
-            >
-              <SlHeart className="profile-nav-icon" />
-              <span>Favorites</span>
-            </button>
-            <button 
-              className={`profile-nav-item ${activeSection === 'addresses' ? 'profile-nav-item--active' : ''}`}
-              onClick={() => setActiveSection('addresses')}
-            >
-              <SlLocationPin className="profile-nav-icon" />
-              <span>Addresses</span>
-            </button>
-            <button 
-              className={`profile-nav-item ${activeSection === 'password' ? 'profile-nav-item--active' : ''}`}
-              onClick={() => setActiveSection('password')}
-            >
-              <SlLock className="profile-nav-icon" />
-              <span>Password</span>
-            </button>
-            <button 
-              className={`profile-nav-item ${activeSection === 'preferences' ? 'profile-nav-item--active' : ''}`}
-              onClick={() => setActiveSection('preferences')}
-            >
-              <SlSettings className="profile-nav-icon" />
-              <span>Preferences</span>
-            </button>
           </nav>
 
           <div className="profile-sidebar-footer">
@@ -139,104 +112,143 @@ export const ProfilePage: React.FC = () => {
                 </button>
               </div>
 
-              {isEditing ? (
-                <div className="profile-edit-form">
-                  <div className="profile-form-row">
-                    <div className="profile-form-group">
-                      <label htmlFor="name">Full Name</label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                      />
-                    </div>
-                    <div className="profile-form-group">
-                      <label htmlFor="email">Email Address</label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                      />
-                    </div>
-                  </div>
-                  <div className="profile-form-row">
-                    <div className="profile-form-group">
-                      <label htmlFor="phone">Phone Number</label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        placeholder="Your phone number"
-                      />
-                    </div>
-                    <div className="profile-form-group">
-                      <label htmlFor="address">Default Address</label>
-                      <input
-                        type="text"
-                        id="address"
-                        name="address"
-                        value={formData.address}
-                        onChange={handleInputChange}
-                        placeholder="Your address"
-                      />
-                    </div>
-                  </div>
-                  <button 
-                    className="profile-save-btn" 
-                    onClick={handleSaveProfile}
+              {/* Add AnimatePresence to handle the animation of components that are added/removed */}
+              <AnimatePresence mode="wait">
+                {isEditing ? (
+                  <motion.div 
+                    className="profile-edit-form"
+                    key="edit-form"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.3 }}
                   >
-                    Save Changes
-                  </button>
-                </div>
-              ) : (
-                <div className="profile-info">
-                  <div className="profile-info-card">
-                    <div className="profile-info-icon">
-                      <SlUser />
+                    <div className="profile-form-row">
+                      <div className="profile-form-group">
+                        <label htmlFor="name">Full Name</label>
+                        <input
+                          type="text"
+                          id="name"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                        />
+                      </div>
+                      <div className="profile-form-group">
+                        <label htmlFor="email">Email Address</label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                        />
+                      </div>
                     </div>
-                    <div className="profile-info-content">
-                      <h4>Full Name</h4>
-                      <p>{user.name || 'Not set'}</p>
+                    <div className="profile-form-row">
+                      <div className="profile-form-group">
+                        <label htmlFor="phone">Phone Number</label>
+                        <input
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          placeholder="Your phone number"
+                        />
+                      </div>
+                      <div className="profile-form-group">
+                        <label htmlFor="address">Default Address</label>
+                        <input
+                          type="text"
+                          id="address"
+                          name="address"
+                          value={formData.address}
+                          onChange={handleInputChange}
+                          placeholder="Your address"
+                        />
+                      </div>
                     </div>
-                  </div>
+                    <motion.button 
+                      className="profile-save-btn" 
+                      onClick={handleSaveProfile}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      Save Changes
+                    </motion.button>
+                  </motion.div>
+                ) : (
+                  <motion.div 
+                    className="profile-info"
+                    key="info-cards"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <motion.div 
+                      className="profile-info-card"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.1 }}
+                    >
+                      <div className="profile-info-icon">
+                        <SlUser />
+                      </div>
+                      <div className="profile-info-content">
+                        <h4>Full Name</h4>
+                        <p>{user.name || 'Not set'}</p>
+                      </div>
+                    </motion.div>
 
-                  <div className="profile-info-card">
-                    <div className="profile-info-icon">
-                      <SlEnvolope />
-                    </div>
-                    <div className="profile-info-content">
-                      <h4>Email Address</h4>
-                      <p>{user.email}</p>
-                    </div>
-                  </div>
+                    <motion.div 
+                      className="profile-info-card"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.2 }}
+                    >
+                      <div className="profile-info-icon">
+                        <SlEnvolope />
+                      </div>
+                      <div className="profile-info-content">
+                        <h4>Email Address</h4>
+                        <p>{user.email}</p>
+                      </div>
+                    </motion.div>
 
-                  <div className="profile-info-card">
-                    <div className="profile-info-icon">
-                      <SlPhone />
-                    </div>
-                    <div className="profile-info-content">
-                      <h4>Phone Number</h4>
-                      <p>{user.phone || 'Not set'}</p>
-                    </div>
-                  </div>
+                    <motion.div 
+                      className="profile-info-card"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.3 }}
+                    >
+                      <div className="profile-info-icon">
+                        <SlPhone />
+                      </div>
+                      <div className="profile-info-content">
+                        <h4>Phone Number</h4>
+                        <p>{user.phone || 'Not set'}</p>
+                      </div>
+                    </motion.div>
 
-                  <div className="profile-info-card">
-                    <div className="profile-info-icon">
-                      <SlLocationPin />
-                    </div>
-                    <div className="profile-info-content">
-                      <h4>Default Address</h4>
-                      <p>{user.address || 'Not set'}</p>
-                    </div>
-                  </div>
-                </div>
-              )}
+                    <motion.div 
+                      className="profile-info-card"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.4 }}
+                    >
+                      <div className="profile-info-icon">
+                        <SlLocationPin />
+                      </div>
+                      <div className="profile-info-content">
+                        <h4>Default Address</h4>
+                        <p>{user.address || 'Not set'}</p>
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           )}
 
@@ -265,7 +277,7 @@ export const ProfilePage: React.FC = () => {
             </div>
           )}
 
-          {activeSection === 'favorites' && (
+          {/* {activeSection === 'favorites' && (
             <div className="profile-section profile-favorites">
               <div className="profile-section-header">
                 <h2 className="profile-section-title">My Favorites</h2>
@@ -383,7 +395,7 @@ export const ProfilePage: React.FC = () => {
                 </div>
               </div>
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </div>

@@ -3,9 +3,14 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { LoginPage } from './pages/LoginPage';
-import { BouquetCreatorPage } from './pages/BouquetCreatorPage'; // Ensure this import is correct
+import { BouquetStorePage } from './pages/BouquetStorePage'; // Ensure this import is correct
+import { DeliverySchedulePage } from './pages/DeliverySchedulePage';
 import { Layout } from './components/layout/Layout';
 import { authService } from './services/authService';
+import { BlogPage } from './pages/BlogPage';
+import { ContactPage } from './pages/ContactPage';
+import { AboutUsPage } from './pages/AboutUsPage';
+import { DetailPage } from './pages/DetailPage';
 
 const App: React.FC = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -53,13 +58,68 @@ const App: React.FC = () => {
         />
         {/* Make sure this route is properly defined */}
         <Route 
-          path="/create-bouquet" 
+          path="/bouquet-store" 
           element={
             <Layout 
               onLoginClick={handleLoginClick}
               onProfileClick={handleProfileClick}
             >
-              <BouquetCreatorPage />
+              <BouquetStorePage />
+            </Layout>
+          } 
+        />
+        <Route 
+          path="/delivery-schedule" 
+          element={
+            <Layout 
+              onLoginClick={handleLoginClick}
+              onProfileClick={handleProfileClick}
+            >
+              <DeliverySchedulePage />
+            </Layout>
+          } 
+        />
+        <Route 
+          path="/blog" 
+          element={
+            <Layout 
+              onLoginClick={handleLoginClick}
+              onProfileClick={handleProfileClick}
+            >
+              <BlogPage />
+            </Layout>
+          } 
+        />
+        <Route 
+          path="/contact" 
+          element={
+            <Layout 
+              onLoginClick={handleLoginClick}
+              onProfileClick={handleProfileClick}
+            >
+              <ContactPage />
+            </Layout>
+          } 
+        />
+        <Route 
+          path="/about" 
+          element={
+            <Layout 
+              onLoginClick={handleLoginClick}
+              onProfileClick={handleProfileClick}
+            >
+              <AboutUsPage />
+            </Layout>
+          } 
+        />
+        <Route 
+          path="/detail/:id" 
+          element={
+            <Layout 
+              onLoginClick={handleLoginClick}
+              onProfileClick={handleProfileClick}
+            >
+              <DetailPage />
             </Layout>
           } 
         />

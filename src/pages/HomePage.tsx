@@ -16,6 +16,8 @@ import {
   SlHeart,
   SlHandbag
 } from "react-icons/sl";
+import { SubscriptionCard } from '../components/SubscriptionCard';
+import { SubscriptionPage } from './SubscriptionPage';
 
 interface HomePageProps {}
 
@@ -238,6 +240,13 @@ export const HomePage: React.FC<HomePageProps> = () => {
       <FreshlyPickedSection 
         flowers={freshlyPickedFlowers} 
         onAddToCart={handleAddToCart}
+      />
+
+      {/* Subscription Card Section */}
+      <SubscriptionPage 
+        onPlanSelect={(planId: string) => {
+          console.log('Selected subscription plan:', planId);
+        }}
       />
 
       {/* Newsletter Signup Section */}

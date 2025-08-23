@@ -23,7 +23,12 @@
   padding: 30px 0;
   height: 100%;
   position: relative;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* Add minimum height to ensure proper spacing */
+  min-height: 600px;
+  /* Ensure there's padding at the bottom for the footer */
+  padding-bottom: 80px;
 }
 
 .profile-avatar-container {
@@ -64,6 +69,10 @@
   flex-direction: column;
   gap: 8px;
   padding: 0 15px;
+  /* Ensure the navigation has room to breathe */
+  margin-bottom: 20px;
+  /* Make sure it takes available space */
+  flex: 1;
 }
 
 .profile-nav-item {
@@ -100,9 +109,23 @@
   margin-top: auto;
   padding: 20px;
   position: absolute;
-  bottom: 0;
+  bottom: 20px;
   left: 0;
   width: 100%;
+  /* Add some padding to not crowd the bottom */
+  padding: 0 20px;
+}
+
+/* Ensure leaf decorations don't interfere */
+.leaf-decoration {
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Make sure the logout button has proper z-index */
+.profile-logout-btn {
+  position: relative;
+  z-index: 2;
 }
 
 .profile-logout-btn {
@@ -549,4 +572,53 @@
   .profile-add-btn {
     width: 100%;
   }
+}
+
+/* For smoother animations */
+.profile-edit-form,
+.profile-info {
+  position: relative;
+  will-change: opacity, transform;
+  width: 100%;
+}
+
+/* Ensure buttons have nice hover effects */
+.profile-edit-btn {
+  transition: all 0.2s ease;
+}
+
+.profile-edit-btn:hover {
+  background-color: rgba(120, 113, 108, 0.1);
+}
+
+/* Fix for the sidebar positioning issue */
+.profile-sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  padding-bottom: 80px;
+}
+
+.profile-nav {
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.profile-sidebar-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.leaf-decoration {
+  pointer-events: none;
+  z-index: 1;
+}
+
+.profile-logout-btn {
+  position: relative;
+  z-index: 2;
 }
